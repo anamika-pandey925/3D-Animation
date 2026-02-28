@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITZFIZZ Hero</title>
+  <script type="module" crossorigin src="./assets/index-CCtVDmkZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DU3tEftR.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap');
+
+    /* Restore text but make it a background element */
+    h1 {
+      display: flex !important;
+      opacity: 0.1;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Move car behind other UI but in front of background text if desired, 
+       or strictly background. User said "make it on background". */
+    img[src*="car-3d.png"] {
+      position: relative;
+      z-index: 0 !important;
+    }
+
+    /* Hide bouncing dots */
+    .animate-bounce {
+      display: none !important;
+    }
+
+    /* Minimalistic Stats Cards - Ensure they are above the car */
+    .bg-white\/5,
+    .bg-emerald-500\/10,
+    .bg-blue-500\/10,
+    .bg-amber-500\/10 {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(255, 255, 255, 0.05) !important;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .bg-white\/5:hover {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* Developer Credit */
+    .dev-credit {
+      position: fixed;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      z-index: 9999;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <div class="dev-credit">Developed by Anamika</div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const car = document.querySelector('img[src*="car-3d.png"]');
+        if (car) {
+          window.addEventListener('scroll', () => {
+            const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+            car.style.transform = `translate3d(${(p - 0.5) * 200}px, ${p * 400 - 200}px, 0) scale(${0.8 + p * 0.4})`;
+            car.style.transition = 'transform 0.1s ease-out';
+          });
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+
+</html>
